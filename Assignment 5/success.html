@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmed! - Wanderlust Travels</title>
+  <link rel="stylesheet" href="public/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar glass">
+    <div class="logo">Wanderlust Travels</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="success-section">
+      <div class="success-container glass-card text-center">
+        <div class="success-icon">✨</div>
+        <h2>Booking Confirmed!</h2>
+        <p>Thank you for booking your trip to <strong id="dest-name">...</strong>.</p>
+        <p>We have received your request and will send a confirmation email shortly.</p>
+        <a href="index.html" class="btn primary-btn mt-4">Back to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="glass">
+    <p>&copy; 2026 Wanderlust Travels. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Get the destination name from the URL query string
+    const urlParams = new URLSearchParams(window.location.search);
+    const destName = urlParams.get('dest');
+    
+    if (destName) {
+      document.getElementById('dest-name').textContent = destName;
+    } else {
+      document.getElementById('dest-name').textContent = 'your destination';
+    }
+  </script>
+</body>
+</html>

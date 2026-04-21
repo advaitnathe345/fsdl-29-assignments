@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero - Interactive Weather Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <div class="logo"></div>
+                <h2>Aero</h2>
+            </div>
+            
+            <div class="city-selector">
+                <h3>Select Location</h3>
+                <ul id="cityList">
+                    <li class="active" data-city="newyork">New York, USA</li>
+                    <li data-city="london">London, UK</li>
+                    <li data-city="tokyo">Tokyo, Japan</li>
+                    <li data-city="sydney">Sydney, AUS</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="main-content">
+            <header class="header glass-panel">
+                <div class="current-city-info">
+                    <h1 id="cityName">New York, USA</h1>
+                    <p id="currentDate">Monday, 12 Oct</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" aria-label="Notifications">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    </button>
+                    <div class="avatar"></div>
+                </div>
+            </header>
+
+            <!-- Weather Metric Cards -->
+            <section class="metrics-grid">
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon temp-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
+                    </div>
+                    <div class="metric-info">
+                        <p>Temperature</p>
+                        <h2 id="currentTemp">24°C</h2>
+                    </div>
+                </div>
+                
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon humidity-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                    </div>
+                    <div class="metric-info">
+                        <p>Humidity</p>
+                        <h2 id="currentHumidity">65%</h2>
+                    </div>
+                </div>
+
+                <div class="metric-card glass-panel">
+                    <div class="metric-icon wind-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path></svg>
+                    </div>
+                    <div class="metric-info">
+                        <p>Wind Speed</p>
+                        <h2 id="currentWind">12 km/h</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-grid">
+                <!-- Large Chart (Line) -->
+                <div class="chart-container glass-panel chart-span-2">
+                    <div class="chart-header">
+                        <h3>7-Day Temperature Forecast</h3>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="tempChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Small Chart 1 (Bar) -->
+                <div class="chart-container glass-panel">
+                    <div class="chart-header">
+                        <h3>Precipitation Chance</h3>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="precipChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Small Chart 2 (Doughnut) -->
+                <div class="chart-container glass-panel">
+                    <div class="chart-header">
+                        <h3>UV Index & Cloud Cover</h3>
+                    </div>
+                    <div class="canvas-wrapper" style="display: flex; justify-content: center; align-items: center;">
+                        <canvas id="conditionsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

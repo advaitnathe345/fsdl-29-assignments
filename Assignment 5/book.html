@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Trip - Wanderlust Travels</title>
+  <link rel="stylesheet" href="public/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar glass">
+    <div class="logo">Wanderlust Travels</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#destinations">Destinations</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="booking-section">
+      <div class="booking-container glass-card" id="booking-container">
+        <h2>Loading destination details...</h2>
+      </div>
+    </section>
+  </main>
+
+  <footer class="glass">
+    <p>&copy; 2026 Wanderlust Travels. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Get the destination ID from the URL query string (e.g., book.html?id=1)
+    const urlParams = new URLSearchParams(window.location.search);
+    const destinationId = urlParams.get('id');
+
+    if (!destinationId) {
+      document.getElementById('booking-container').innerHTML = '<p>Error: No destination selected. Go back to <a href="index.html">Home</a>.</p>';
+    } else {
+      // Fetch destination details from the Node.js API
+      fetch(\`http://localhost:3000/api/destinations/\${destinationId}\`)
+        .then(response => response.json())
+        .then(destination => {
+          if (destination.error) {
+            document.getElementById('booking-container').innerHTML = \`<p>\${destination.error}</p>\`;
+            return;
+          }
+
+          const container = document.getElementById('booking-container');
+          container.innerHTML = \`
+            <h2>Book Your Trip to \${destination.name}</h2>
+            <img src="\${destination.imageUrl}" alt="\${destination.name}" class="booking-image">
+            
+            <form id="bookingForm" class="booking-form">
+              <input type="hidden" id="destinationName" value="\${destination.name}">
+              
+              <div class="form-group">
+                <label for="userName">Full Name</label>
+                <input type="text" id="userName" required placeholder="John Doe">
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required placeholder="john@example.com">
+              </div>
+
+              <div class="form-group">
+                <label for="date">Travel Date</label>
+                <input type="date" id="date" required>
+              </div>
+
+              <div class="form-summary">
+                <span>Total Price:</span>
+                <strong>$\${destination.price}</strong>
+              </div>
+
+              <button type="submit" class="btn primary-btn full-width">Confirm Booking</button>
+            </form>
+          \`;
+
+          // Handle form submission using JavaScript
+          document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const bookingData = {
+              userName: document.getElementById('userName').value,
+              email: document.getElementById('email').value,
+              destinationName: document.getElementById('destinationName').value,
+              date: document.getElementById('date').value
+            };
+
+            // Post booking to the Node.js API
+            fetch('http://localhost:3000/api/bookings', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify(bookingData)
+            })
+            .then(res => res.json())
+            .then(data => {
+              if (data.success) {
+                // Redirect to success page and pass destination name via query param
+                window.location.href = \`success.html?dest=\${encodeURIComponent(data.destinationName)}\`;
+              } else {
+                alert('Booking failed: ' + data.error);
+              }
+            })
+            .catch(err => {
+              console.error('Error:', err);
+              alert('An error occurred. Make sure your Node.js server is running!');
+            });
+          });
+        })
+        .catch(error => {
+          document.getElementById('booking-container').innerHTML = 
+            '<p style="color: red;">Error connecting to server. Is your Node.js API running?</p>';
+        });
+    }
+  </script>
+</body>
+</html>

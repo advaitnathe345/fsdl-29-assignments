@@ -1,0 +1,215 @@
+/* Base Styles & Typography */
+body {
+    font-family: 'Outfit', sans-serif;
+    color: #1a1a1a;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Nav */
+.custom-nav {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.custom-nav .nav-link {
+    color: #1a1a1a;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    transition: color 0.3s ease;
+}
+
+.custom-nav .nav-link:hover {
+    color: #6c757d;
+}
+
+.nav-icons a {
+    transition: transform 0.3s ease;
+}
+
+.nav-icons a:hover {
+    transform: translateY(-2px);
+}
+
+/* Hero Section */
+.hero-section {
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.05);
+    animation: zoomOut 10s ease-out forwards;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+}
+
+.hero-content {
+    margin-top: 5rem;
+}
+
+.tracking-wide {
+    letter-spacing: 0.2em;
+    font-size: 0.85rem;
+}
+
+/* Filtering */
+.filter-btn {
+    background: transparent;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    font-weight: 500;
+    color: #6c757d;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    color: #1a1a1a;
+}
+
+.filter-btn.active {
+    background: #1a1a1a;
+    color: #fff;
+}
+
+/* Product Cards */
+.product-card {
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    background: #fff;
+}
+
+.product-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+    background-color: #f8f9fa;
+}
+
+.product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.08);
+}
+
+.product-action {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    transition: bottom 0.4s ease;
+}
+
+.product-card:hover .product-action {
+    bottom: 0;
+}
+
+.btn-add-cart {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border: none;
+    padding: 0.75rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    backdrop-filter: blur(5px);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.btn-add-cart:hover {
+    background: #1a1a1a;
+    color: #fff;
+}
+
+.product-details {
+    padding: 1.25rem 0;
+}
+
+.product-category {
+    font-size: 0.8rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.product-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 0.25rem;
+}
+
+.product-price {
+    font-weight: 500;
+    color: #1a1a1a;
+}
+
+/* Animations */
+@keyframes zoomOut {
+    from { transform: scale(1.1); }
+    to { transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subtitle-anim { animation: fadeInUp 0.8s ease-out 0.2s forwards; opacity: 0; }
+.title-anim { animation: fadeInUp 0.8s ease-out 0.4s forwards; opacity: 0; }
+.desc-anim { animation: fadeInUp 0.8s ease-out 0.6s forwards; opacity: 0; }
+.btn-anim { animation: fadeInUp 0.8s ease-out 0.8s forwards; opacity: 0; }
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Footer Links */
+.footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: #fff;
+    padding-left: 5px;
+}

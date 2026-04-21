@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderlust Travels</title>
+  <link rel="stylesheet" href="public/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar glass">
+    <div class="logo">Wanderlust Travels</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="hero-content glass-card">
+        <h1>Discover Your Next Adventure</h1>
+        <p>Explore the most beautiful destinations around the world with our premium travel packages.</p>
+        <a href="#destinations" class="btn primary-btn">Explore Now</a>
+      </div>
+    </header>
+
+    <section id="destinations" class="destinations-section">
+      <h2>Popular Destinations</h2>
+      <div class="card-grid" id="destinations-container">
+        <!-- Destinations will be loaded here dynamically by JavaScript -->
+        <p>Loading destinations from database...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="glass">
+    <p>&copy; 2026 Wanderlust Travels. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Fetch destinations from the Node.js Server
+    fetch('http://localhost:3000/api/destinations')
+      .then(response => response.json())
+      .then(destinations => {
+        const container = document.getElementById('destinations-container');
+        container.innerHTML = ''; // Clear loading text
+
+        destinations.forEach(dest => {
+          const card = document.createElement('div');
+          card.className = 'card glass-card';
+          card.innerHTML = \`
+            <div class="card-image-container">
+              <img src="\${dest.imageUrl}" alt="\${dest.name}" class="card-image">
+            </div>
+            <div class="card-content">
+              <h3>\${dest.name}</h3>
+              <p>\${dest.description}</p>
+              <div class="card-footer">
+                <span class="price">$\${dest.price}</span>
+                <a href="book.html?id=\${dest._id}" class="btn secondary-btn">Book Now</a>
+              </div>
+            </div>
+          \`;
+          container.appendChild(card);
+        });
+      })
+      .catch(error => {
+        document.getElementById('destinations-container').innerHTML = 
+          '<p style="color: red;">Error loading destinations. Is your Node.js server running?</p>';
+        console.error('Error:', error);
+      });
+  </script>
+</body>
+</html>
